@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.28.1/tabler-icons.min.css"
+      integrity="sha512-UuL1Le1IzormILxFr3ki91VGuPYjsKQkRFUvSrEuwdVCvYt6a1X73cJ8sWb/1E726+rfDRexUn528XRdqrSAOw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Cart Project</title>
+  </head>
+  <body class="bg-[#FFFAF0]">
+    <div class="container mx-auto px-4">
+      <div class="main-content py-5 flex flex-col md:flex-row gap-6">
+        <div class="grid-content">
+          <h2 class="text-4xl mb-3 font-bold">Desserts</h2>
+          <div
+            class="grid-container grid grid-cols-1 md:grid-cols-3 gap-6"
+            id="grid-con"
+          ></div>
+        </div>
+        <div class="cart bg-white md:w-[500px] p-5 max-h-max rounded-lg">
+          <p class="text-orange-800 font-bold mb-[20px]">
+            Your Cart <span class="num-of-added-items">(0)</span>
+          </p>
+          <div
+            class="w-full mx-auto pt-6 empty-cart flex flex-col justify-center items-center"
+          >
+            <img src="./images/illustration-empty-cart.svg" alt="" />
+            <p class="text-[10px] text-red-500">
+              Your added items will appear here
+            </p>
+          </div>
+          <ul class="added-items text-[12px]" id="added-items"></ul>
+        </div>
+      </div>
+      <div
+        id="orderModal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center hidden z-50"
+      >
+        <div
+          class="order-modal-body bg-white p-3 rounded-xl shadow-lg p-6 w-[90%] w-full max-w-md text-gray-800 fixed bottom-0 md:static md:bottom-auto"
+        >
+          <img src="./images/icon-order-confirmed.svg" alt="" class="mb-3" />
+          <h2 class="font-bold text-[25px]">Order Confirmed</h2>
+          <p class="mb-[25px] text-[13px]">We hope you enjoy your food!</p>
+          <div class="order-summary bg-rose-100 p-4 rounded-md mb-[30px]"></div>
+          <button
+            id="start-new-order"
+            href="#"
+            class="btn btn-primary bg-[hsl(12_20%_44%)] py-2 px-[30px] rounded-[20px] text-white cursor-pointer bg-red-600 w-full"
+          >
+            Start New Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
